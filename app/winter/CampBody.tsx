@@ -13,16 +13,16 @@ const C = { vocab: '#2E55F0', read: '#1F7F6C', gram: '#5B49D6', write: '#C93A5B'
 type Cell = [day: number, row: number, span: number, label: string, sub: string, kind: keyof typeof C];
 const TIMETABLE: Record<'daechi' | 'bundang', Cell[]> = {
   daechi: [
-    [0,0,2,'어휘 심화','2시간 연강','vocab'],[0,2,1,'쓰기 심화','첨삭','write'],[0,3,1,'고전문학','','lit'],
-    [1,0,2,'비문학 사회','2시간 연강','read'],[1,2,1,'문법 기초','','gram'],[1,3,1,'현대문학','','lit'],
-    [2,0,2,'비문학 과학','2시간 연강','read'],[2,2,1,'쓰기 심화','첨삭','write'],[2,3,1,'모의 UN','','un'],
-    [3,0,2,'문법 심화','2시간 연강','gram'],[3,2,1,'쓰기 심화','첨삭','write'],[3,3,1,'원장 특강','김윤환 원장','dir'],
+    [0,0,2,'어휘 심화','2시간 연강','vocab'],[0,2,2,'쓰기 심화','2시간 연강','write'],
+    [1,0,2,'비문학 사회','2시간 연강','read'],[1,2,1,'현대문학','','lit'],[1,3,1,'고전문학','','lit'],
+    [2,0,2,'비문학 과학','2시간 연강','read'],[2,2,2,'쓰기 심화','2시간 연강','write'],
+    [3,0,1,'모의 UN','','un'],[3,1,1,'문법 기초','','gram'],[3,2,2,'문법 심화','2시간 연강','gram'],
   ],
   bundang: [
-    [0,0,2,'비문학 과학','2시간 연강','read'],[0,2,1,'문법 기초','','gram'],[0,3,1,'쓰기 심화','첨삭','write'],
-    [1,0,2,'어휘 심화','2시간 연강','vocab'],[1,2,1,'쓰기 심화','첨삭','write'],[1,3,1,'고전문학','','lit'],
+    [0,0,2,'비문학 과학','2시간 연강','read'],[0,2,1,'문법 기초','','gram'],[0,3,1,'모의 UN','','un'],
+    [1,0,2,'어휘 심화','2시간 연강','vocab'],[1,2,2,'쓰기 심화','2시간 연강','write'],
     [2,0,2,'문법 심화','2시간 연강','gram'],[2,2,2,'비문학 사회','2시간 연강','read'],
-    [3,0,1,'현대문학','','lit'],[3,1,1,'원장 특강','김윤환 원장','dir'],[3,2,1,'쓰기 심화','첨삭','write'],[3,3,1,'모의 UN','','un'],
+    [3,0,1,'현대문학','','lit'],[3,1,1,'고전문학','','lit'],[3,2,2,'쓰기 심화','2시간 연강','write'],
   ],
 };
 
@@ -109,15 +109,14 @@ export default function CampBody({ tone }: { tone: keyof typeof TONES }) {
           </div>
           <div style={{display: 'flex', flexDirection: 'column', gap: '12px'}}>
             <div style={{overflowX: 'auto'}}>
-              <div role="img" aria-label="주 16시간 배분: 쓰기 심화 3, 문법 3, 어휘 2, 비문학 사회 2, 비문학 과학 2, 문학 2, 모의 UN 1, 원장 특강 1" style={{minWidth: '560px', display: 'flex', height: '60px', borderRadius: '12px', overflow: 'hidden', fontSize: '16px', fontWeight: '700', gap: '2px'}}>
-              <div style={{flex: '3', background: '#C93A5B', display: 'flex', alignItems: 'center', paddingLeft: '16px'}}>쓰기 3</div>
+              <div role="img" aria-label="주 16시간 배분: 쓰기 심화 4, 문법 3, 어휘 2, 비문학 사회 2, 비문학 과학 2, 문학 2, 모의 UN 1" style={{minWidth: '560px', display: 'flex', height: '60px', borderRadius: '12px', overflow: 'hidden', fontSize: '16px', fontWeight: '700', gap: '2px'}}>
+              <div style={{flex: '4', background: '#C93A5B', display: 'flex', alignItems: 'center', paddingLeft: '16px'}}>쓰기 4</div>
               <div style={{flex: '3', background: '#5B49D6', display: 'flex', alignItems: 'center', paddingLeft: '16px'}}>문법 3</div>
               <div style={{flex: '2', background: '#2E55F0', display: 'flex', alignItems: 'center', paddingLeft: '14px'}}>어휘 2</div>
               <div style={{flex: '2', background: '#1F7F6C', display: 'flex', alignItems: 'center', paddingLeft: '14px'}}>사회 2</div>
               <div style={{flex: '2', background: '#1C6E9A', display: 'flex', alignItems: 'center', paddingLeft: '14px'}}>과학 2</div>
               <div style={{flex: '2', background: '#3F4C9E', display: 'flex', alignItems: 'center', paddingLeft: '14px'}}>문학 2</div>
               <div style={{flex: '1', background: '#2D5DB8', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>UN</div>
-              <div style={{flex: '1', background: '#F4C04E', color: '#14204A', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>특강</div>
             </div>
             </div>
             <span style={{fontSize: '14px', color: t.muted}}>시간 단위 · 지점별 요일 배치는 아래 시간표에서 확인하세요</span>
@@ -176,7 +175,7 @@ export default function CampBody({ tone }: { tone: keyof typeof TONES }) {
               ))}
             </div>
           </div>
-          <p style={{margin: '0', textAlign: 'center', fontSize: '15px', lineHeight: '1.7', color: t.muted}}>쓰기 심화 주 3시간 · 문법 기초 1시간, 심화 2시간 · 어휘·비문학·문법 심화는 2시간 연강 · 원장 특강 매주 금요일(대치 12:00, 분당 10:00) · 모의 UN과 원장 특강은 합반으로 진행될 수 있습니다</p>
+          <p style={{margin: '0', textAlign: 'center', fontSize: '15px', lineHeight: '1.7', color: t.muted}}>운영시간: 화~금 09:00~13:00 (점심시간 없음) · 쓰기 심화 4시간 · 문법: 기초 1시간, 심화 2시간</p>
         </div>
       </section>
 
@@ -194,7 +193,7 @@ export default function CampBody({ tone }: { tone: keyof typeof TONES }) {
             </div>
             <div style={{position: 'absolute', left: '37%', top: '0', width: '26%', height: '26%', borderRadius: '50%', background: '#D5DAE6', color: '#2B3557', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px'}}><b style={{fontSize: 'clamp(13px, 2vw, 21px)'}}>모의유엔</b><span style={{fontSize: 'clamp(10px, 1.3vw, 14px)'}}>주 1시간</span></div>
             <div style={{position: 'absolute', left: '74%', top: '37%', width: '26%', height: '26%', borderRadius: '50%', background: t.accent, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px'}}><b style={{fontSize: 'clamp(13px, 2vw, 21px)'}}>원장 특강</b><span style={{fontSize: 'clamp(10px, 1.3vw, 14px)'}}>매주 금요일</span></div>
-            <div style={{position: 'absolute', left: '37%', top: '74%', width: '26%', height: '26%', borderRadius: '50%', background: '#D5DAE6', color: '#2B3557', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px'}}><b style={{fontSize: 'clamp(13px, 2vw, 21px)'}}>쓰기 심화</b><span style={{fontSize: 'clamp(10px, 1.3vw, 14px)'}}>주 3회 첨삭</span></div>
+            <div style={{position: 'absolute', left: '37%', top: '74%', width: '26%', height: '26%', borderRadius: '50%', background: '#D5DAE6', color: '#2B3557', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px'}}><b style={{fontSize: 'clamp(13px, 2vw, 21px)'}}>쓰기 심화</b><span style={{fontSize: 'clamp(10px, 1.3vw, 14px)'}}>주 4시간 첨삭</span></div>
             <div style={{position: 'absolute', left: '0', top: '37%', width: '26%', height: '26%', borderRadius: '50%', background: t.accent, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: '4px'}}><b style={{fontSize: 'clamp(13px, 2vw, 21px)'}}>문법</b><span style={{fontSize: 'clamp(10px, 1.3vw, 14px)'}}>기초 + 심화</span></div>
             <span style={{position: 'absolute', left: '82%', top: '16%', width: '14px', height: '14px', borderRadius: '50%', background: t.accent}}></span>
             <span style={{position: 'absolute', left: '88%', top: '24%', width: '10px', height: '10px', borderRadius: '50%', background: '#8B98D6'}}></span>
@@ -203,7 +202,7 @@ export default function CampBody({ tone }: { tone: keyof typeof TONES }) {
           <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(460px, 100%), 1fr))', gap: '0', borderTop: `2px solid ${t.title}`}}>
             <div style={{padding: '28px 28px 28px 0', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.12)'}}><b style={{fontSize: '21px'}}>모의유엔 <span style={{fontSize: '14px', color: t.title, fontWeight: '700', marginLeft: '6px'}}>주 1시간</span></b><span style={{fontSize: '15px', lineHeight: '1.7', color: t.muted}}>나라별 외교관을 맡아 4주 동안 나라 추첨 → 입장문 → 연설과 협상 → 공동 결의안까지 완성합니다.</span></div>
             <div style={{padding: '28px 28px 28px 0', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.12)'}}><b style={{fontSize: '21px'}}>김윤환 원장 특강 <span style={{fontSize: '14px', color: t.title, fontWeight: '700', marginLeft: '6px'}}>매주 금요일</span></b><span style={{fontSize: '15px', lineHeight: '1.7', color: t.muted}}>김윤환 원장의 지문 독해법과 논리적 글쓰기 방법론. 핵심 논지를 잡는 읽기와 근거로 설득하는 글의 구조를 직접 가르칩니다.</span></div>
-            <div style={{padding: '28px 28px 28px 0', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.12)'}}><b style={{fontSize: '21px'}}>쓰기 심화 <span style={{fontSize: '14px', color: t.title, fontWeight: '700', marginLeft: '6px'}}>주 3회</span></b><span style={{fontSize: '15px', lineHeight: '1.7', color: t.muted}}>매 수업 글쓰기 → 첨삭 → 고쳐 쓰기. 설명문, 논설문, 서사 중심 글, 정서 중심 글을 주차별로 씁니다.</span></div>
+            <div style={{padding: '28px 28px 28px 0', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.12)'}}><b style={{fontSize: '21px'}}>쓰기 심화 <span style={{fontSize: '14px', color: t.title, fontWeight: '700', marginLeft: '6px'}}>주 4시간</span></b><span style={{fontSize: '15px', lineHeight: '1.7', color: t.muted}}>매 수업 글쓰기 → 첨삭 → 고쳐 쓰기. 설명문, 논설문, 서사 중심 글, 정서 중심 글을 주차별로 씁니다.</span></div>
             <div style={{padding: '28px 28px 28px 0', display: 'flex', flexDirection: 'column', gap: '8px', borderBottom: '1px solid rgba(255,255,255,0.12)'}}><b style={{fontSize: '21px'}}>문법 기초 + 심화 <span style={{fontSize: '14px', color: t.title, fontWeight: '700', marginLeft: '6px'}}>주 3시간</span></b><span style={{fontSize: '15px', lineHeight: '1.7', color: t.muted}}>기초는 품사 9개 체계와 문장 성분 7개를, 심화는 이어진문장·안은문장, 높임·시간 표현, 피동·사동·부정 표현을 정리합니다.</span></div>
           </div>
           <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '18px', textAlign: 'center'}}>
